@@ -18,6 +18,16 @@
   class EdenZavisForm extends HTMLElement {
     connectedCallback() {
       if (this._instance) return;
+      // Wix's editor and Preview run this in a locked sandbox (origin "null")
+      // where the form cannot load. The live site never does.
+      if (window.origin === "null") {
+        this.style.display = "block";
+        this.style.font = "16px/1.5 sans-serif";
+        this.style.padding = "24px";
+        this.style.border = "1px dashed #7c472d";
+        this.textContent = "Zavis webinar form. It shows here on the published page, not in the Wix editor or Preview.";
+        return;
+      }
       var url = this.getAttribute("form-url") || DEFAULT_FORM;
       if (url.indexOf("https://forms.zavis.ai/f/") !== 0) url = DEFAULT_FORM;
 
