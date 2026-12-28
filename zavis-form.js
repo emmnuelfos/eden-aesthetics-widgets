@@ -38,7 +38,13 @@
 
       var box = document.createElement("div");
       box.id = this._instance + "-box";
-      box.style.width = "100%";
+      box.className = "eden-zavis-box";
+
+      // Phones: use the full screen width, the form has its own side padding.
+      var css = document.createElement("style");
+      css.textContent =
+        ".eden-zavis-box{width:100%}" +
+        "@media (max-width:750px){.eden-zavis-box{width:100vw;margin-left:calc(50% - 50vw)}}";
 
       var script = document.createElement("script");
       script.src = EMBED_SRC;
@@ -49,7 +55,7 @@
       script.setAttribute("data-target", "#" + box.id);
       script.setAttribute("data-instance", this._instance);
 
-      this.replaceChildren(box, script);
+      this.replaceChildren(css, box, script);
     }
 
     // Wix changes pages without a full reload, so clean up on the way out.
